@@ -7,7 +7,7 @@ Everything you need to build extensions for [AANCER](https://aancer.ai), the all
 - **JSON Schemas:** [`schemas/`](schemas/), also at https://aancer.ai/dev/schemas/
 - **Examples:** complete packs in [`examples/`](examples/)
 - **Builder MCP server:** connect `https://aancer.ai/mcp` in Claude, ChatGPT, Gemini CLI, Cursor or VS Code to read the docs and validate packs (`validate_pack`)
-- **Assistants:** an AANCER Builder skill for Claude, and the setup for a Custom GPT and a Gemini Gem, in [`assistants/`](assistants/)
+- **Assistants:** an AANCER Builder skill for Claude and the setup for the Gemini Gem, in [`assistants/`](assistants/)
 
 ## Build with your AI assistant
 
@@ -26,7 +26,7 @@ These are docs, examples and schemas only. The AANCER platform is proprietary. T
 
 ```
 docs/                            the developer docs as Markdown (same as aancer.ai/developers)
-assistants/                      AANCER Builder: Claude Skill, Custom GPT and Gemini Gem setup
+assistants/                      AANCER Builder: Claude Skill and Gemini Gem setup
 schemas/                         JSON Schemas (draft 2020-12), also published at https://aancer.ai/dev/schemas/
   pack-manifest.schema.json      manifest.json of every pack
   template.schema.json           workflow templates
@@ -55,7 +55,7 @@ Each example folder has a `manifest.json`, its item specs under `content/`, and 
 
 ## Sign a pack
 
-AANCER installs only signed packs. You sign with the `aancer-pack` CLI, which is available as a download for partners and builders. It needs Node 20 or later.
+AANCER installs only signed packs. You sign with the `aancer-pack` CLI, one compiled program for Linux, macOS and Windows with no runtime needed, available to partners and builders on request at https://aancer.ai/contact. Run `aancer-pack --help` for every command.
 
 ```bash
 aancer-pack keygen --out acme.key        # writes acme.key and acme.pub, prints your key id (pub-<12 hex>)
