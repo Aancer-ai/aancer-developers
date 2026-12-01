@@ -4,7 +4,7 @@ One instruction set, three assistants. Each one reads https://aancer.ai/dev/llms
 
 ## Builder MCP server (all assistants)
 
-Connect `https://aancer.ai/mcp` (Streamable HTTP, no authentication) in any MCP client: Claude connectors, Claude Code (`claude mcp add --transport http aancer-builder https://aancer.ai/mcp`), ChatGPT developer mode connectors, Gemini CLI, Cursor, VS Code. It serves the docs, schemas and examples and validates packs with `validate_pack`. Source: `mcp-server/` in the website repo, container `aancer-cs-mcp` on the web host.
+Connect `https://aancer.ai/mcp` (Streamable HTTP, no authentication) in any MCP client: Claude connectors, Claude Code (`claude mcp add --transport http aancer-builder https://aancer.ai/mcp`), ChatGPT developer mode connectors, Gemini CLI, Cursor, VS Code. It serves the docs, schemas and examples and validates packs with `validate_pack`.
 
 ## Claude (Skill)
 
@@ -26,4 +26,4 @@ It was created at gemini.google.com, Gems, New Gem, with these settings:
 
 ## Keep them current
 
-The docs are generated from `content/developers/` by `scripts/gen_developers.py`. When a release changes a pack format, update the Markdown and schemas there, publish the site, then re-upload the knowledge files to the GPT and the Gem.
+The docs are generated from `content/developers/` by `scripts/gen_developers.py`. When a release changes a pack format, update the Markdown and schemas there, publish the site, then re-upload the knowledge files to the Gem.

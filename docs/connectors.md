@@ -1,31 +1,33 @@
 ---
 title: Connectors | AANCER Developers
-description: Build an AANCER connector: the TypeScript piece, pack.json, the connector item spec, network egress rules, and certification by AANCER.
+description: Build an AANCER connector: the TypeScript connector, pack.json, the connector item spec, network egress rules, and certification by AANCER.
 ---
 
 ## Connectors
 
 A connector is an integration with one external system: a set of actions and triggers that workflows, agents, chat tools and knowledge sources call. AANCER offers 750+ connectors. Most of them come from the connector library that ships with each release, and an administrator installs them from the catalog with one click and no restart.
 
-You can build your own connector for a system that is not covered, such as an in-house ERP or a regional service. A connector is written in TypeScript with the AANCER connector framework (`@aancer/connector-framework`, which ships with the aancer-pack connector kit). It reaches an installation as a signed **connector pack**: a pack with exactly one `connector` item, whose built code sits in `content/piece.tar`.
+You can build your own connector for a system that is not covered, such as an in-house ERP or a regional service. A connector is written in TypeScript with the AANCER connector framework (`@aancer/connector-framework`). The framework comes with the developer kit, with full TypeScript declarations (node10 and node16 module resolution) and a scaffold. A connector written against it builds against the runner's own copy of the framework during certification, so the pack ships without a bundled copy. A connector reaches an installation as a signed **connector pack**: a pack with exactly one `connector` item, which `aancer-pack` builds from your code.
 
-Connector code runs inside AANCER, so the rules are stricter than for other packs. **Connector packs are signed by AANCER through certification.** Partners build and test the connector, then submit it. AANCER reviews it, builds the archive and signs the pack. A pack signed with any other key is refused.
+Connector code runs inside AANCER, so the rules are stricter than for other packs. **Connector packs for production are signed by AANCER through certification.** Partners build and test the connector, then submit it. AANCER reviews it, builds the archive and signs the pack. On every edition except the developer edition, a connector pack signed with any other key is refused.
+
+**On the developer edition you sign your own connectors.** Sign the pack with your developer key and it installs on your installation only: the pack is bound to that installation's install id, and both the gateway and the connector runner check it. Remove the key and the connector stops. To ship the connector to customers, submit it for certification.
 
 Outbound network access is denied by default. A connector can reach only the hosts it declares, and only after an administrator clicks **Enable**.
 
 ## Quick start
 
-A connector with one action that echoes its input.
+Start from the scaffold, `aancer-pack init connector <name>`, or write it by hand. A connector with one action that echoes its input.
 
 `package.json`:
 
 ```json
 {
-  "name": "@aancer/piece-example-echo",
+  "name": "@aancer/connector-example-echo",
   "version": "0.1.0",
   "main": "./dist/src/index.js",
   "dependencies": {
-    "@aancer/connector-framework": "*"
+    "@aancer/connector-framework": "^0.33"
   }
 }
 ```
@@ -33,7 +35,7 @@ A connector with one action that echoes its input.
 `src/index.ts`:
 
 ```ts
-import { createAction, createPiece, PieceAuth, Property } from '@aancer/connector-framework';
+import { createConnector, createAction, Property, ConnectorAuth } from '@aancer/connector-framework';
 
 const echo = createAction({
   name: 'echo',
@@ -47,9 +49,9 @@ const echo = createAction({
   },
 });
 
-export const exampleEcho = createPiece({
+export const connector = createConnector({
   displayName: 'Example echo',
-  auth: PieceAuth.None(),
+  auth: ConnectorAuth.None(),
   minimumSupportedRelease: '0.82.0',
   logoUrl: 'https://cdn.example.com/echo.png',
   authors: ['acme'],
@@ -77,12 +79,12 @@ What you write:
 
 ```text
 example-echo/
-  package.json         # name @aancer/piece-<name>, version x.y.z, main ./dist/src/index.js
+  package.json         # name @aancer/connector-<name>, version x.y.z, main ./dist/src/index.js
   package-lock.json    # locked runtime dependencies
   pack.json            # pack metadata, see below
   tsconfig.json
   src/
-    index.ts           # createPiece(...) export
+    index.ts           # createConnector(...) export
     lib/*.ts           # actions and triggers
   test/*.ts
 ```
@@ -93,7 +95,7 @@ What the certified pack contains:
 conn.example-echo-0.1.0.ancpack
   MANIFEST.json        # pack manifest with one connector item
   MANIFEST.sig         # AANCER platform signature
-  content/piece.tar    # the built connector: dist/, a cleaned package.json, runtime node_modules/
+  content/<archive>    # the built connector, written by the build
 ```
 
 ## Field reference
@@ -119,12 +121,12 @@ This is what certification writes into the pack. You do not write it by hand, bu
 
 | Field | Type | Required | Rules |
 |---|---|---|---|
-| `pieceName` | string | yes | `@aancer/piece-<name>`, name `^[a-z0-9][a-z0-9-]{1,62}$`. Must be unique on the installation |
-| `pieceVersion` | string | yes | strict `x.y.z`, no pre-release |
+| `connectorName` | string | yes | `@aancer/connector-<name>`, name `^[a-z0-9][a-z0-9-]{1,62}$`. Must be unique on the installation |
+| `connectorVersion` | string | yes | strict `x.y.z`, no pre-release |
 | `displayName` | string | yes | 1 to 80 characters |
 | `description` | string | no | at most 300 characters |
 | `category` | string | yes | see the category list above |
-| `archive` | string | yes | `content/piece.tar` |
+| `archive` | string | yes | set by the build; do not edit |
 | `framework` | string | yes | `major.minor` of the connector framework, written by certification |
 | `egressHosts` | string[] | yes | at most 64. Hostname with optional `*.` prefix and `:port`. A bare `*` is refused |
 | `egressFromConnection` | object | no | `{ hostProp (1 to 64), portProp (1 to 64), defaultPort (1 to 65535) }` |
@@ -143,11 +145,13 @@ There are two ways to let a connector reach the network:
 1. **Fixed hosts** (`egressHosts`): for a cloud API such as `api.example.com` or `*.example.org`. When an administrator clicks **Enable**, these hosts are added to the installation's allow-list.
 2. **Host from the connection** (`egressFromConnection`): for a system each customer runs, such as an on-premises database. The administrator types host and port into the connection and switches its egress on. Only that `host:port` is allowed. Loopback, link-local and cloud metadata addresses are always blocked.
 
+An action reaches only the hosts allowed this way, and only through a saved connection whose outbound access is switched on. Any other call fails inside the connector with a plain `fetch failed`: check the hosts and the connection first.
+
 Disable or uninstall removes the grant. Connections and credentials are kept.
 
 ### Authentication
 
-The connector carries its own authentication: `PieceAuth.None()`, `PieceAuth.SecretText(...)`, `PieceAuth.CustomAuth({ props: {...} })` or the framework's OAuth2 properties. Secrets are stored encrypted in the connection.
+The connector carries its own authentication: `ConnectorAuth.None()`, `ConnectorAuth.SecretText(...)`, `ConnectorAuth.CustomAuth({ props: {...} })` or the framework's OAuth2 properties. Secrets are stored encrypted in the connection.
 
 ### Build rules
 
@@ -180,12 +184,12 @@ Certification refuses a connector that breaks any of these rules. Check them bef
 }
 ```
 
-The connection properties in the piece must include `server` and `port`:
+The connection properties in the connector must include `server` and `port`:
 
 ```ts
-import { PieceAuth, Property } from '@aancer/connector-framework';
+import { ConnectorAuth, Property } from '@aancer/connector-framework';
 
-export const erpAuth = PieceAuth.CustomAuth({
+export const erpAuth = ConnectorAuth.CustomAuth({
   displayName: 'ERP connection',
   required: true,
   props: {
@@ -193,7 +197,7 @@ export const erpAuth = PieceAuth.CustomAuth({
     port: Property.Number({ displayName: 'Port', defaultValue: 1433, required: true }),
     database: Property.ShortText({ displayName: 'Database', required: true }),
     username: Property.ShortText({ displayName: 'User name', required: true }),
-    password: PieceAuth.SecretText({ displayName: 'Password', required: true }),
+    password: ConnectorAuth.SecretText({ displayName: 'Password', required: true }),
   },
   validate: async () => ({ valid: true }),
 });
@@ -211,7 +215,7 @@ export const erpAuth = PieceAuth.CustomAuth({
   "publisher": { "name": "Evntx FZCO", "keyId": "platform-<12 hex>" },
   "parameters": [],
   "assets": [
-    { "path": "content/piece.tar", "sha256": "<64 hex characters>", "contentType": "application/x-tar" }
+    { "path": "<set by the build>", "sha256": "<64 hex characters>", "contentType": "application/x-tar" }
   ],
   "items": [
     {
@@ -220,12 +224,12 @@ export const erpAuth = PieceAuth.CustomAuth({
       "id": "example-echo",
       "scope": "install",
       "spec": {
-        "pieceName": "@aancer/piece-example-echo",
-        "pieceVersion": "0.1.0",
+        "connectorName": "@aancer/connector-example-echo",
+        "connectorVersion": "0.1.0",
         "displayName": "Example echo",
         "description": "Echoes its input back. Useful to test connector install.",
         "category": "Developer",
-        "archive": "content/piece.tar",
+        "archive": "<set by the build>",
         "framework": "<major.minor>",
         "egressHosts": ["api.example.com"],
         "deps": [{ "name": "ms", "version": "2.1.3", "license": "MIT" }]
@@ -236,6 +240,16 @@ export const erpAuth = PieceAuth.CustomAuth({
 ```
 
 ## Install and test
+
+### Test on your developer edition
+
+```bash
+aancer-pack connector check my-connector              # checks the code and the manifest
+aancer-pack connector run echo my-connector --props props.json   # runs one action locally
+aancer-pack dev my-connector --target http://localhost --trust-key-on-target --watch
+```
+
+`aancer-pack dev` signs the pack with your developer key, installs it on your developer edition and does it again on every save. `--trust-key-on-target` adds your public key there as a developer key the first time. To build the signed `.ancpack` file without installing it, run `aancer-pack connector pack my-connector`.
 
 ### Submit for certification
 
@@ -258,7 +272,7 @@ An installed connector is usable about 90 seconds later. No restart is needed. T
 
 | Code | Message | Fix |
 |---|---|---|
-| `PACK_SIGNER_NOT_ALLOWED` | Connector packs must be signed by the platform key. This pack was signed by another key. | Submit the connector for certification |
+| `PACK_SIGNER_NOT_ALLOWED` | Connector packs must be signed by the platform key. This pack was signed by another key. | Outside the developer edition: submit the connector for certification. On the developer edition: add your key under Extensions > Trust keys with **developer key** ticked |
 | `PACK_SCHEMA_INVALID` | `/egressHosts/0: a bare '*' is not allowed; name the hosts` | List the real hosts |
 | `PACK_SCHEMA_INVALID` | `/egressHosts/0: must be a hostname (optionally *.domain and :port)` | No scheme or path, just the host |
 | `PACK_SCHEMA_INVALID` | `/items: a connector pack carries no other kinds` | Put other items in a separate pack |

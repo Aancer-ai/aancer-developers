@@ -266,18 +266,30 @@ A catalog pack id is `<publisherId>.<name>`. `publisherId` matches `^[a-z0-9][a-
 
 ### The aancer-pack CLI
 
-The `aancer-pack` CLI is available to partners and builders on request: [contact us](https://aancer.ai/contact). It needs Node 20 or newer and has no other dependencies.
+The `aancer-pack` CLI is a compiled binary for Linux (x64, arm64), macOS (Apple silicon, Intel) and Windows (x64). It needs no other runtime. Each download comes with its licence notices, SHA256 checksums and a signature. It is available to partners and builders on request: [contact us](https://aancer.ai/contact).
 
 | Command | What it does |
 |---|---|
+| `aancer-pack init <kind> [dir] [--id <pack id>] [--publisher <name>]` | scaffolds a new pack. Kinds: `skill`, `agent-blueprint`, `template`, `theme`, `dashboard`, `hook`, `app`, `bundle`, `connector` |
 | `aancer-pack keygen --out acme.key` | makes an Ed25519 key pair (`acme.key`, `acme.pub`) and prints your key id `pub-<12 hex>`. Never overwrites a key |
-| `aancer-pack sign manifest.json content/ -o <file>.ancpack --key acme.key` | builds the signing form, zips and signs |
+| `aancer-pack lint manifest.json content/` or `aancer-pack lint <file>.ancpack` | checks catalog readiness, prints one `<path>: <what to change>` line per problem. Add `--json` for machine-readable output |
+| `aancer-pack sign manifest.json content/ -o <file>.ancpack --key acme.key` | builds the signing form, zips and signs. This is the step that makes the `.ancpack`, with a unique build id |
 | `aancer-pack verify <file>.ancpack --pubkey acme.pub [--publisher-pubkey acme.pub]` | checks the signature, prints OK. `--publisher-pubkey` also checks the publisher signature of a certified pack |
 | `aancer-pack inspect <file>.ancpack` | shows id, version, items and content hash |
-| `aancer-pack mirror --from <catalog address> --to <dir> --pubkey platform.pub` | copies the certified catalog and its packs into a folder, verified, for a mirror inside your own network |
-| `aancer-pack lint manifest.json content/` or `aancer-pack lint <file>.ancpack` | checks catalog readiness, prints one `<path>: <what to change>` line per problem. Add `--json` for machine-readable output |
+| `aancer-pack validate <file>.ancpack --remote <url>` | runs your installation's import checks without installing, using your `aancer-pack login` session. Exit `0` valid, `2` refused |
+| `aancer-pack connector check [dir] [--json]` | checks a connector project against the certification build's rules, locally |
+| `aancer-pack connector pack [dir] [--key <private.pem>] [--out <dir>] [--id <pack id>] [--publisher <name>]` | builds the signed connector pack. The default key is your developer key; the key id is always the `pub-<12 hex>` of the signing key |
+| `aancer-pack connector run <action or trigger> [dir] [--props <file>] [--auth <file>] [--payload <file>] [--hook run\|test\|enable\|disable]` | runs one action or trigger of your connector locally |
+| `aancer-pack login --target <url> [--email <address>]` | signs in to your installation with a password |
+| `aancer-pack login --target <url> --browser` | signs in through your installation's own sign-in page in the browser, including single sign-on. Prints the address if no browser opens; times out after 5 minutes. The session lasts at most 1 hour and is kept in the macOS keychain or the Linux secret service, otherwise in a file only you can read |
+| `aancer-pack dev [dir] --target <url> [--params <file.json>] [--watch] [--trust-key-on-target]` | signs with your developer key and installs on your developer edition, again on every save with `--watch` |
+| `aancer-pack trust-key --print` | prints your developer public key, to add under **Extensions > Trust keys** |
+| `aancer-pack telemetry status\|project` | shows the CLI's developer-tool telemetry. Telemetry covers the CLI only; add `--show-telemetry` to any command to print what would be sent, and nothing is sent |
+| `aancer-pack --version` | prints the version |
 
-Exit codes: `0` ok, `2` invalid input or usage, `3` signature or verification refused.
+`aancer-pack doctor [--target <url>] [--install-dir <dir>] [--json]` checks a developer installation: the container runtime, memory (8 GB, or 12 GB with `--full`), free disk (10 GB), the port and the model. It prints one `fix:` line per problem and exits `1` if it finds any.
+
+Exit codes: `0` ok, `1` the connector's own step failed (`connector run`) or `doctor` found a problem, `2` invalid input or usage, `3` signature or verification refused.
 
 `lint` also demands `publisher.name` (1 to the name limit) and a `publisher.keyId` in one of the forms `pub-<12 hex>`, `inst-<12 hex>` or `install`.
 
@@ -353,7 +365,7 @@ curl -X POST https://aancer.example.com/api/extensions/packs/acme.sales-dashboar
 
 ### The certified catalog in your installation
 
-Certified packs are listed in the installation's catalog. An administrator opens a listing and chooses **Get** to import it; a newer certified version shows **Update available**. The installation receives the catalog over its catalog channel. Installations without direct internet access upload the signed catalog file (`catalog-snapshot.json`) by hand, or point the channel at a mirror in their own network built with `aancer-pack mirror`.
+Certified packs are listed in the installation's catalog. An administrator opens a listing and chooses **Get** to import it; a newer certified version shows **Update available**. The installation receives the catalog over its catalog channel. Installations without direct internet access upload the signed catalog file (`catalog-snapshot.json`) by hand, or point the channel at a mirror in their own network.
 
 | Call | Permission | What it does |
 |---|---|---|

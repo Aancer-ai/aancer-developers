@@ -123,11 +123,39 @@ All schemas use JSON Schema draft 2020-12.
 
 The [AANCER developers repository on GitHub](https://github.com/Aancer-ai/aancer-developers) holds a complete, valid pack for every type: two workflow templates, two agent blueprints, a skill, a theme, a connector source folder, a sales dashboard, a hook and two embedded apps with working app code. The examples and schemas are MIT licensed. The AANCER platform itself is proprietary.
 
+## Developer edition
+
+The developer edition is AANCER for building and testing on your own machine. It installs with one command, runs in a slim profile on a laptop with 16 GB of memory, and is ready on first run: the APIs answer without any click-through first.
+
+```bash
+bash install.sh --dev     # Docker Compose; add --dev-model 1.5b, 3b or 7b to pick the built-in model
+bash setup.sh --dev       # Kubernetes
+```
+
+Options:
+
+- `bash install.sh --dev --full` (Kubernetes: `bash setup.sh --dev --full`) also turns on the safety scanner and context compression. It needs the standard package, because the developer package leaves those images out, and about 8.4 GB of memory, so plan for 16 GB.
+- `bash install.sh --dev --llm-url <address> [--llm-model <id>]` chats on your own OpenAI-compatible model server instead of the built-in model, which is then not downloaded. The address must be http or https, without credentials, on your own machine or private network, and the server must answer `<address>/models`. A cloud model or a server that needs an API key goes under **Admin > Models** instead. On Kubernetes, use an address the cluster can reach, not localhost.
+
+The developer installer checks the machine first: at least 8 GB of memory (12 GB with `--full`), 2 CPU cores, and free disk of at least 10 GB or 2.8 times the image archive, whichever is larger. It stops with exit code `10` below these floors, `11` if the package signature does not verify, and `12` if `--full` is asked for on a package without the built-in model runtime. `aancer-pack doctor` runs the same checks on an existing installation. To save memory, the developer edition unloads the model after 2 minutes without use and loads it again on the next question.
+
+### Developer licence
+
+Without a licence the developer edition runs for one user. Activate the free developer licence for up to 3 users: it unlocks every feature for 90 days, and it is renewed free of charge. It runs on the developer edition only, and every screen shows a "not for production" banner. Seats are counted as on every other licence.
+
+1. Copy your installation's fingerprint from the licence page and [ask for a developer licence](/developers-licence) for it.
+2. Activate it on the licence page.
+3. Give the automation runner the same licence: `AANCER_DEV_LICENSE` in `.env` on Docker, `--set devLicense=...` on Kubernetes.
+
+### Your own signed connectors
+
+On the developer edition you sign connector packs with your own developer key. Add its public key under **Extensions > Trust keys** and tick **developer key**, or let `aancer-pack dev --trust-key-on-target` do it. They install only on your installation: the pack is bound to its install id, and both the gateway and the connector runner check it. Remove the key and those connectors stop. Every other edition installs only connector packs signed by AANCER. See [Connectors](/developers/connectors).
+
 ## Tools
 
-- **aancer-pack CLI**: creates keys, signs, verifies, inspects and lints packs. Node 20 or newer. Available to partners and builders on request: [contact us](https://aancer.ai/contact).
+- **aancer-pack CLI**: a compiled binary for Linux, macOS and Windows that scaffolds, lints, signs and test-runs packs, and gives every pack a unique build id. Available to partners and builders on request: [contact us](https://aancer.ai/contact). It includes `aancer-pack login --browser` for signing in through your installation's sign-in page, including single sign-on, `aancer-pack validate --remote` for your installation's import checks without installing, and `aancer-pack doctor`, which checks a developer installation and prints one `fix:` line per problem. See [Packs](/developers/packs#the-aancer-pack-cli).
 - **AANCER Builder MCP server** at `https://aancer.ai/mcp`: `validate_pack` checks a pack against the schemas before you sign it. See [Connect the AANCER Builder MCP server](#connect-the-aancer-builder-mcp-server).
-- **A test installation**: import your pack into an EVAL or test installation. Import checks everything and installs nothing until you activate. [Start a free EVAL](https://aancer.ai/contact?intent=eval).
+- **A developer installation**: run the developer edition on your laptop (see [Developer edition](#developer-edition)), or import your pack into an EVAL or test installation. Import checks everything and installs nothing until you activate. [Start a free EVAL](https://aancer.ai/contact?intent=eval).
 
 ## Start here
 

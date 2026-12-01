@@ -40,6 +40,7 @@ curl -X POST "$AANCER/mcp/v1" \
 - Bodies are JSON unless stated. Pack import takes the raw `.ancpack` bytes.
 - Errors have the shape `{ "error": "<message>", "code": "<CODE>", "details"?: [...] }`. Validation details are `{ itemId?, path, message }` with paths like `/items/<itemId>/spec/<field>`.
 - Every call checks the caller's permissions in the workspace. A missing permission returns 403 `{ "error": "Permission denied", "permission": "<name>" }`, without a `code`.
+- A machine-readable OpenAPI 3.1 description of the API at `GET https://<your installation>/api/openapi.json`. It needs a signed-in user (401 otherwise). Each operation names the permission it needs in `x-aancer-permission`. Request bodies are described generically (object or binary), not field by field.
 
 ## Endpoint reference
 
@@ -48,6 +49,7 @@ curl -X POST "$AANCER/mcp/v1" \
 | Method and path | Permission | Body and answer |
 |---|---|---|
 | `POST /api/extensions/packs/import` | `extensions.manage` | raw `.ancpack` bytes. Add `?activate=1` to activate in the same call. `201` new or `200` known, with `{ packId, version, title, state, signer, items[], parameters[], upgradeFrom, warnings[], certification?, revocation?, keptBehind? }` |
+| `POST /api/extensions/packs/validate` | `extensions.manage` | the same upload as an import. Runs exactly the import's checks and stores nothing. Valid: `200 { "valid": true, "summary": ... }` with the summary an import shows. Refused: the same status and error body an import would give. Import size limit applies (`413 PACK_TOO_LARGE`); 10 calls per user per minute (`429` with `Retry-After`) |
 | `POST /api/extensions/packs/{packId}/activate` | `extensions.manage` or `extensions.manage_own` | `{ version, parameters?: { <id>: "<value>" or null } }`. `null` unbinds an optional parameter. Answer `{ packId, activeVersion, previousVersion, objects, warnings? }` |
 | `POST /api/extensions/packs/{packId}/rollback` | `extensions.manage` | `{ version }` |
 | `POST /api/extensions/packs/{packId}/retire` | `extensions.manage` | |
@@ -63,7 +65,7 @@ curl -X POST "$AANCER/mcp/v1" \
 | `DELETE /api/extensions/trust-keys/{keyId}` | `extensions.manage` | answers `204` |
 | `POST /api/extensions/packs/scan-dir` | `extensions.manage` | import packs from the server folder |
 
-To test a pack, import it into an EVAL or test installation: import is installation-wide, checks everything and changes nothing until you activate. A pack that contains workflow templates also passes the template permission check on activate and rollback.
+To test a pack, import it into a developer, EVAL or test installation: import is installation-wide, checks everything and changes nothing until you activate. A pack that contains workflow templates also passes the template permission check on activate and rollback.
 
 ### Other areas
 

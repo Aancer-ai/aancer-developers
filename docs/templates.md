@@ -42,7 +42,7 @@ A webhook that posts the request to a chat channel. The chat connection is a par
         "rootStepId": "t",
         "steps": [
           { "id": "t", "type": "trigger", "name": "When called", "position": { "x": 0, "y": 0 }, "triggerType": "webhook", "nextStepId": "a" },
-          { "id": "a", "type": "connector", "name": "Post", "position": { "x": 0, "y": 120 }, "connectorPiece": "connector-chat", "connectorAction": "send", "connectorInputs": { "channel": "general" } }
+          { "id": "a", "type": "connector", "name": "Post", "position": { "x": 0, "y": 120 }, "connectorName": "connector-chat", "connectorAction": "send", "connectorInputs": { "channel": "general" } }
         ]
       },
       "builtAgainst": { "catalogHash": "", "platformVersion": "1.0.0" },
@@ -152,23 +152,25 @@ Exactly one step has `type: "trigger"`, and `flow.rootStepId` points at it. Ther
 
 | `type` | Fields (required in bold) |
 |---|---|
-| `trigger` | **`triggerType`**: `webhook`, `schedule`, `event`, `piece`. `schedule` (cron), `triggerTimezone` (IANA), `triggerAuthType` (`none`, `basic`, `header`, `hmac`), `triggerPiece`, `triggerName`, `triggerInputs`, `triggerPieceVersion` for a connector trigger |
+| `trigger` | **`triggerType`**: `webhook`, `schedule`, `event`, `connector`. `schedule` (cron), `triggerTimezone` (IANA), `triggerAuthType` (`none`, `basic`, `header`, `hmac`), `triggerConnector`, `triggerName`, `triggerInputs`, `triggerConnectorVersion` for a connector trigger |
 | `aancer-ai` | `modelTier` (`local-standard`, `local-advanced`, `cloud-reasoning`), `dataClassification` (`sovereign`, `internal`, `permitted`), `systemPrompt`, `userPromptTemplate`, `maxTokens` |
 | `rag` | as `aancer-ai`, plus a `knowledgeSetId` binding to a `knowledgeSet` parameter |
 | `agent` | **`agentGoal`**, `agentToolRefs`, `agentMaxSteps` (1 to 50, default 10), `agentMaxBudgetUsd` (default 1.00), `agentRequireApproval` (default true), `agentOutputFields` |
-| `connector` | **`connectorPiece`** (connector name), `connectorAction`, `connectorInputs` |
+| `connector` | **`connectorName`** (connector name), `connectorAction`, `connectorInputs` |
 | `approval` | `approvalMessage`, `approvalReasoning`, `approvalTimeout` (hours, default 24), `approvalOnReject` (`stop`, `continue`), plus an `approvers` binding |
 | `condition` | **`conditionExpression`**, **`branches [{id, label, nextStepId}]`** (at least one) |
 | `router` | **`routingInstructions`**, **`routerBranches [{id, label, nextStepId, isDefault}]`** with exactly one default |
 | `ai-router` | **`routerInput`**, **`routerQuestion`**, **`routerRoutes [{id, label, description}]`** (2 to 12, ids unique and not empty, not `otherwise`; every edge must be a declared route), `routerMode` (`single`, `multi`), `routerConfidenceFloor` (0 to 1) |
 | `loop` | **`loopExpression`**, `loopBodyStepId` |
-| `code` | `codeLanguage` (`javascript`, `python`), `codeSource`, `codeInputs {name: "{{ref}}"}` |
+| `code` | `codeLanguage` (`javascript`; `python` is coming in this release), `codeSource`, `codeInputs {name: "{{ref}}"}`. Input and output are JSON |
 | `guardrails` | `guardTarget`, `guardOnFail` (`block`, `annotate`) |
 | `file-search` | `searchQuery`, `searchMode` (`hybrid`, `vector`), `searchMaxHits` (1 to 20), plus a `knowledgeSetId` binding |
 | `publish` | `publishMode` (`append`, `upsert`, `replace`), `publishRows`, `whenFull` (`remove_oldest`, `fail`), plus a `datasetId` binding |
 | `output` | no required fields |
 
 A step with `dataClassification: "sovereign"` cannot use `modelTier: "cloud-reasoning"`.
+
+**Python in the Code step (coming in this release).** The Code step offers "JavaScript" or "Python with pandas". Python steps have pandas 3.0, numpy 2.4, python-dateutil and pytz; other libraries only when an administrator has approved them for the workspace. The step runs sandboxed: no network access, no host files or commands, and workspace secrets are never passed in. Memory is limited to 1.5 GB per step by default (an administrator can change it), and the normal step time limit applies. Input and output are JSON, so return a DataFrame as records.
 
 ### AI Act fields
 
@@ -225,7 +227,7 @@ Do not send these. AANCER derives them from the steps: which steps run locally, 
           { "id": "approve", "type": "approval", "name": "Approve summary", "position": { "x": 0, "y": 240 },
             "approvalMessage": "Approve this invoice summary?", "approvalReasoning": "{{sum}}", "approvalTimeout": 24, "nextStepId": "post" },
           { "id": "post", "type": "connector", "name": "Post to channel", "position": { "x": 0, "y": 360 },
-            "connectorPiece": "connector-chat", "connectorAction": "send", "connectorInputs": { "text": "{{sum}}" } }
+            "connectorName": "connector-chat", "connectorAction": "send", "connectorInputs": { "text": "{{sum}}" } }
         ]
       },
       "builtAgainst": { "catalogHash": "", "platformVersion": "1.0.0" },
@@ -319,7 +321,7 @@ Pack import errors appear as `PACK_SCHEMA_INVALID` details with the path `/items
 |---|---|---|
 | `TPL_FLOW_NO_TRIGGER` | The workflow has no trigger yet. / The workflow has more than one trigger. Keep exactly one. | One `trigger` step, and `rootStepId` points at it |
 | `TPL_FLOW_EMPTY` | The workflow only has a trigger. Add at least one step. | Add a step |
-| `TPL_FLOW_SERIALIZE` | Connector step is missing connectorPiece. / Agent step is missing agentGoal. / First step must be a trigger. | Fix the step |
+| `TPL_FLOW_SERIALIZE` | Connector step is missing connectorName. / Agent step is missing agentGoal. / First step must be a trigger. | Fix the step |
 | `TPL_FLOW_SERIALIZE` | Sovereignty conflict: classification=sovereign cannot route to cloud-reasoning tier. | Use a local tier or lower the classification |
 | `TPL_META_REQUIRED`, `TPL_META_LENGTH`, `TPL_META_ENUM` | Enter a name. / Keep a short description to 300 characters. / Choose an industry from the list. / The creation date is missing. | Use the values and limits above. Always send `createdAt` |
 | `TPL_PARAM_INVALID` | This kind of parameter cannot have a default. / A secret cannot have a default value. / The default value does not match the parameter type. | Remove the default or fix its type |
