@@ -141,11 +141,10 @@ The developer installer checks the machine first: at least 8 GB of memory (12 GB
 
 ### Developer licence
 
-Without a licence the developer edition runs for one user. Activate the free developer licence for up to 3 users: it unlocks every feature for 90 days, and it is renewed free of charge. It runs on the developer edition only, and every screen shows a "not for production" banner. Seats are counted as on every other licence.
+Without a licence the developer edition runs for one user. A free developer licence: up to 3 users, 90 days.
 
 1. Copy your installation's fingerprint from the licence page and [ask for a developer licence](/developers-licence) for it.
-2. Activate it on the licence page.
-3. Give the automation runner the same licence: `AANCER_DEV_LICENSE` in `.env` on Docker, `--set devLicense=...` on Kubernetes.
+2. Activate it on the licence page. The mail with your licence tells you the rest.
 
 ### Your own signed connectors
 

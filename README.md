@@ -3,7 +3,7 @@
 Everything you need to build extensions for [AANCER](https://aancer.ai), the all-in-one agentic AI platform: workflow templates, agents, skills, themes and branding, connectors, dashboards, event hooks and embedded apps (your own application inside AANCER).
 
 - **Docs:** https://aancer.ai/developers (also as Markdown in [`docs/`](docs/))
-- **For AI assistants:** https://aancer.ai/dev/llms.txt holds the full developer text in one file
+- **For AI assistants:** https://aancer.ai/dev/llms.txt is the index: a brief for coding assistants plus links to small parts (each under 16 KB). Everything in one file: https://aancer.ai/llms-full.txt
 - **JSON Schemas:** [`schemas/`](schemas/), also at https://aancer.ai/dev/schemas/
 - **Examples:** complete packs in [`examples/`](examples/)
 - **Builder MCP server:** connect `https://aancer.ai/mcp` in Claude, ChatGPT, Gemini CLI, Cursor or VS Code to read the docs and validate packs (`validate_pack`)

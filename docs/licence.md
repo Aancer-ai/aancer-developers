@@ -1,11 +1,11 @@
 ---
 title: Developer licence | AANCER Developers
-description: Ask for a free AANCER developer licence: every feature, 3 users, 90 days, renewed free of charge, for the developer edition on your own machine.
+description: Ask for a free AANCER developer licence for up to 3 users and 90 days, for the developer edition on your own machine.
 ---
 
 ## Developer licence
 
-The developer licence is free. It unlocks every feature for 3 users for 90 days and is renewed free of charge. It runs on the developer edition only, and every screen shows a "not for production" banner.
+A free developer licence: up to 3 users, 90 days, for the developer edition on your own machine.
 
 ## Before you ask
 
@@ -14,8 +14,7 @@ The developer licence is free. It unlocks every feature for 3 users for 90 days 
 
 ## After you receive it
 
-1. Activate the licence on the licence page.
-2. Give the automation runner the same licence: `AANCER_DEV_LICENSE` in `.env` on Docker, `--set devLicense=...` on Kubernetes.
+Activate it on the licence page. The mail with your licence tells you the rest.
 
 For a production licence or a free EVAL of the full platform, use the [contact page](https://aancer.ai/contact) instead.
 

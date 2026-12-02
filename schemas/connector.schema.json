@@ -6,8 +6,6 @@
   "type": "object",
   "additionalProperties": false,
   "required": [
-    "pieceName",
-    "pieceVersion",
     "displayName",
     "category",
     "archive",
@@ -21,14 +19,25 @@
       "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
       "description": "Present for a paid connector bound to one customer licence. Absent for a free connector."
     },
+    "connectorName": {
+      "type": "string",
+      "pattern": "^@aancer/connector-[a-z0-9][a-z0-9-]{1,62}$",
+      "description": "Package name @aancer/connector-<name>. The part after connector- must be unique on the installation."
+    },
+    "connectorVersion": {
+      "type": "string",
+      "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)$",
+      "description": "Version x.y.z."
+    },
     "pieceName": {
       "type": "string",
-      "pattern": "^@aancer/piece-[a-z0-9][a-z0-9-]{1,62}$",
-      "description": "Package name @aancer/piece-<name>. The part after piece- must be unique on the installation."
+      "pattern": "^@aancer/(connector|piece)-[a-z0-9][a-z0-9-]{1,62}$",
+      "description": "Older spelling of connectorName, still accepted. Give connectorName or pieceName, not both."
     },
     "pieceVersion": {
       "type": "string",
-      "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)$"
+      "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)$",
+      "description": "Older spelling of connectorVersion, still accepted."
     },
     "displayName": {
       "type": "string",
@@ -208,5 +217,47 @@
       "type": "boolean",
       "description": "true when the archive root holds aancer-metadata.json."
     }
-  }
+  },
+  "oneOf": [
+    {
+      "required": [
+        "connectorName",
+        "connectorVersion"
+      ],
+      "not": {
+        "anyOf": [
+          {
+            "required": [
+              "pieceName"
+            ]
+          },
+          {
+            "required": [
+              "pieceVersion"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "required": [
+        "pieceName",
+        "pieceVersion"
+      ],
+      "not": {
+        "anyOf": [
+          {
+            "required": [
+              "connectorName"
+            ]
+          },
+          {
+            "required": [
+              "connectorVersion"
+            ]
+          }
+        ]
+      }
+    }
+  ]
 }

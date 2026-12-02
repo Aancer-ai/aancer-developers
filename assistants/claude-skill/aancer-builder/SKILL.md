@@ -21,7 +21,7 @@ If you cannot fetch these URLs, say so and ask the user to paste the relevant pa
 
 Ask which of these the developer has, then use the matching loop:
 
-- **The AANCER developer edition** on their own machine: one command (`bash install.sh --dev` on Docker Compose, `bash setup.sh --dev` on Kubernetes), a slim profile for a 16 GB laptop with a built-in small model. Without a licence it runs for one user. The free **developer licence** (up to 3 users, every feature, 90 days, renewed free, developer edition only, with a "not for production" banner) is requested at https://aancer.ai/developers-licence with the installation's fingerprint.
+- **The AANCER developer edition** on their own machine: one command (`bash install.sh --dev` on Docker Compose, `bash setup.sh --dev` on Kubernetes), a slim profile for a 16 GB laptop with a built-in small model. Without a licence it runs for one user. The free **developer licence** (up to 3 users, 90 days) is requested at https://aancer.ai/developers-licence with the installation's fingerprint.
 - **An EVAL or test installation** of AANCER, where an administrator imports packs.
 - **Neither yet:** write and lint the pack, and point them to the developer edition at https://aancer.ai/developers.
 
