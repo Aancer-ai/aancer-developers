@@ -44,7 +44,9 @@ examples/
   agents/invoice-desk                    agent blueprint plus the template it uses, web search declared
   skills/vendor-review                   a skill, with its SKILL.md source
   themes/acme-ci                         a corporate identity theme, tokens only
-  connectors/example-echo                connector source for certification
+  connectors/apikey-contacts             reference connector: API key, pages, list picker, polling trigger
+  connectors/oauth2-tasks                reference connector: OAuth2 with PKCE, cursor pages, retries
+  connectors/webhook-events              reference connector: webhook trigger, HMAC check, daily renewal
   dashboards/sales-overview              datasets, model, three widgets and a dashboard
   hooks/rejected-approvals               start a workflow when an approval is rejected
   apps/shift-planner                     embedded app with sign-in by one-time code, with app server
@@ -75,7 +77,7 @@ There is no validate-only API yet. To test a pack, import it into an EVAL or tes
 
 ## Connectors
 
-Connector packs are signed by AANCER through certification. Partners submit the connector source; AANCER builds, reviews and signs it. See `examples/connectors/example-echo`.
+Connector packs are signed by AANCER through certification. Partners submit the connector source; AANCER builds, reviews and signs it. On a developer edition you sign your own connector with your developer key. See the three reference connectors in `examples/connectors/` and https://aancer.ai/developers/connectors.
 
 ## Placeholders
 

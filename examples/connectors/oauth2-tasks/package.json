@@ -1,0 +1,10 @@
+{
+  "name": "@aancer/connector-ref-oauth2-tasks",
+  "version": "1.0.0",
+  "description": "Reference connector: OAuth2 sign-in, cursor pages and retry on 429, for a task REST API.",
+  "main": "./dist/src/index.js",
+  "types": "./dist/src/index.d.ts",
+  "scripts": { "build": "tsc -p tsconfig.json", "test": "node --test test/*.test.mjs" },
+  "dependencies": { "@aancer/connector-framework": "^0.33.0" },
+  "devDependencies": { "typescript": "5.6.3" }
+}

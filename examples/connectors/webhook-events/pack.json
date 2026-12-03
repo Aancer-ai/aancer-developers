@@ -1,0 +1,1 @@
+{ "displayName": "Reference: signed webhooks", "description": "Starts a flow for each signed event the service pushes.", "category": "Developer", "egressHosts": ["events.example.net"], "framework": "0.33" }

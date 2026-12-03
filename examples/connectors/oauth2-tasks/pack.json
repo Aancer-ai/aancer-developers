@@ -1,0 +1,1 @@
+{ "displayName": "Reference: OAuth2 tasks", "description": "Lists and creates tasks of a REST API, signed in with OAuth2.", "category": "Productivity", "egressHosts": ["api.example.com"], "framework": "0.33" }
