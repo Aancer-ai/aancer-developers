@@ -30,7 +30,7 @@ The framework package comes with the developer kit. Install it from the kit file
 npm install /absolute/path/to/aancer-connector-framework-<version>.tgz
 ```
 
-The package version is the framework version of the automation runner it was taken from, so a connector compiles against the code that will run it. It ships one declaration file, `connector-framework.d.ts`, that resolves with `moduleResolution` `node10` and `node16`, and `STABILITY.md` (see Stability below).
+The package version is the framework version of the automation runner it was taken from, so a connector compiles against the code that will run it. It ships one declaration file, `connector-framework.d.ts`, that resolves with `moduleResolution` `node10` and `node16`, and `STABILITY.md` (see Stability below). Read the declaration file without the kit: [connector-framework.d.ts](https://aancer.ai/dev/schemas/connector-framework.d.ts).
 
 The documented names:
 

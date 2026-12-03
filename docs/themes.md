@@ -119,6 +119,65 @@ SVG logos must not contain `<script`, event handler attributes, `<foreignObject`
 
 Fonts are set through `typography`, not tokens. Motion tokens cannot be changed.
 
+### Token to UI map
+
+Each token a theme pack may set (`content/theme.json`, schema version 2), what it is for, its stock light and dark value, and the components that use it (most references first).
+
+| Token | What it is for | Light | Dark | Used in |
+|---|---|---|---|---|
+| `--fs-micro` | floor: kbd hints, dense meta — never go below this | `10px` | `10px` | index.css |
+| `--fs-xs` | small labels, chips, status pills | `11px` | `11px` | MentionMenu, ChatMenu, ChatSearchPicker, WorkingFolderChip, index.css, KnowledgeMenu |
+| `--fs-sm` | form labels, secondary text, buttons, card titles | `12.5px` | `12.5px` | index.css, AutomationDetailPage, ChatMenu, ChatSearchPicker, KnowledgeDetailPage, KnowledgeMenu, KpiCard, MentionMenu and 1 more |
+| `--fs-base` | body | `14px` | `14px` | index.css |
+| `--fs-md` | lead paragraphs, prominent values | `16px` | `16px` | (stylesheet only) |
+| `--fs-lg` | sub-headings, KPI numerals | `20px` | `20px` | AutomationDetailPage, KnowledgeDetailPage |
+| `--fs-xl` | page titles | `26px` | `26px` | DashboardView, index.css, KpiCard |
+| `--lh-tight` | headings | `1.25` | `1.25` | (stylesheet only) |
+| `--lh-snug` | labels, single-line UI | `1.4` | `1.4` | index.css |
+| `--lh-normal` | body | `1.55` | `1.55` | index.css |
+| `--lh-relaxed` | long-form prose | `1.7` | `1.7` | index.css |
+| `--sp-1` | Type scale + rhythm (theme-invariant, "Calm the type" S1/S3 2026-10-22) One proportional scale drives the shared classes below, so retuning here re-skins all… | `4px` | `4px` | (stylesheet only) |
+| `--sp-2` | Type scale + rhythm (theme-invariant, "Calm the type" S1/S3 2026-10-22) One proportional scale drives the shared classes below, so retuning here re-skins all… | `8px` | `8px` | (stylesheet only) |
+| `--sp-3` | Type scale + rhythm (theme-invariant, "Calm the type" S1/S3 2026-10-22) One proportional scale drives the shared classes below, so retuning here re-skins all… | `12px` | `12px` | (stylesheet only) |
+| `--sp-4` | Type scale + rhythm (theme-invariant, "Calm the type" S1/S3 2026-10-22) One proportional scale drives the shared classes below, so retuning here re-skins all… | `16px` | `16px` | (stylesheet only) |
+| `--sp-5` | Type scale + rhythm (theme-invariant, "Calm the type" S1/S3 2026-10-22) One proportional scale drives the shared classes below, so retuning here re-skins all… | `24px` | `24px` | (stylesheet only) |
+| `--sp-6` | Type scale + rhythm (theme-invariant, "Calm the type" S1/S3 2026-10-22) One proportional scale drives the shared classes below, so retuning here re-skins all… | `32px` | `32px` | (stylesheet only) |
+| `--bg` | Surfaces: page / sunken / raised | `#F7F6F4` | `#191816` | index.css |
+| `--s0` | Surfaces: page / sunken / raised | `#EFEDEA` | `#141311` | (stylesheet only) |
+| `--s1` | Surfaces: page / sunken / raised | `#F7F6F4` | `#191816` | index.css, InsertEdge, RunTimelinePanel, WorkflowDesignerPage |
+| `--s2` | Surfaces: page / sunken / raised | `#FFFFFF` | `#22211E` | StepNode, index.css, WorkflowDesignerPage |
+| `--s3` | Surfaces: page / sunken / raised | `#EFEDEA` | `#262522` | WorkflowDesignerPage, index.css, StepNode |
+| `--s4` | Surfaces: page / sunken / raised | `#E3DED6` | `#37352F` | StepNode, WorkflowDesignerPage |
+| `--t0` | Ink | `#2B2926` | `#ECE9E4` | index.css, StepNode, WorkflowDesignerPage |
+| `--t1` | Ink | `#6B665E` | `#A8A49D` | StepNode, RunTimelinePanel, WorkflowDesignerPage, FlowCanvas, index.css |
+| `--t2` | Ink | `#757068` | `#8B8781` | WorkflowDesignerPage, RunTimelinePanel, StepNode, statusBadge.ts |
+| `--ac` | Accent — brand cyan-teal (owner 2026-10-25, harmonized to the ribbon logo). White-label: branding.primaryColor overrides --ac/--acs/--acb at runtime. | `#0E7490` | `#2DD4BF` | StepNode, index.css, WorkflowDesignerPage, BrandingSettingsPage, InviteUserPage, AgentStepPanel, CostAnalyticsPage, FlowCanvas and 6 more |
+| `--aci` | Accent — brand cyan-teal (owner 2026-10-25, harmonized to the ribbon logo). White-label: branding.primaryColor overrides --ac/--acs/--acb at runtime. | `#FFFFFF` | `#0C1F1A` | (stylesheet only) |
+| `--acs` | Accent — brand cyan-teal (owner 2026-10-25, harmonized to the ribbon logo). White-label: branding.primaryColor overrides --ac/--acs/--acb at runtime. | `#E1F2F6` | `#123536` | StepNode, WorkflowDesignerPage, BrandingSettingsPage, DataPickerInput |
+| `--acb` | Accent — brand cyan-teal (owner 2026-10-25, harmonized to the ribbon logo). White-label: branding.primaryColor overrides --ac/--acs/--acb at runtime. | `rgba(14,116,144,0.30)` | `rgba(45,212,191,0.35)` | StepNode, InsertEdge, BrandingSettingsPage, DataPickerInput |
+| `--te` | OK green | `#1E6B34` | `#5FBF7A` | WorkflowDesignerPage, index.css, ApprovalCard, assistantIdentity.ts, FlowCanvas, PlatformHealthPage, RunTimelinePanel, statusBadge.ts and 1 more |
+| `--tei` | OK green | `#FFFFFF` | `#0C1F1A` | (stylesheet only) |
+| `--tes` | OK green | `#E7F2E9` | `#1B2E20` | WorkflowDesignerPage, statusBadge.ts, StepNode |
+| `--teb` | OK green | `rgba(30,107,52,0.28)` | `rgba(95,191,122,0.35)` | statusBadge.ts, StepNode, WorkflowDesignerPage |
+| `--am` | Attention amber | `#8B4D10` | `#E0A458` | StepNode, WorkflowDesignerPage, RunTimelinePanel, FlowCanvas, statusBadge.ts |
+| `--ams` | Attention amber | `#F7E9D7` | `#3A2C18` | StepNode, DataPickerInput, RunTimelinePanel, statusBadge.ts, WorkflowDesignerPage |
+| `--amb` | Attention amber | `rgba(139,77,16,0.30)` | `rgba(224,164,88,0.35)` | StepNode, DataPickerInput, RunTimelinePanel, statusBadge.ts, WorkflowDesignerPage |
+| `--re` | Violation red | `#B42318` | `#F08577` | WorkflowDesignerPage, RunTimelinePanel, StepNode, BootstrapWizardPage, statusBadge.ts |
+| `--res` | Violation red | `#FBEAE8` | `#3A1F1B` | WorkflowDesignerPage, RunTimelinePanel, statusBadge.ts, StepNode |
+| `--reb` | Violation red | `rgba(180,35,24,0.30)` | `rgba(240,133,119,0.35)` | WorkflowDesignerPage, RunTimelinePanel, statusBadge.ts, StepNode |
+| `--pr` | Info blue (was connector purple) | `#1D4ED8` | `#7DA2F5` | BrandingSettingsPage, FlowCanvas, StepNode |
+| `--prs` | Info blue (was connector purple) | `#E8EDFB` | `#1C2740` | BrandingSettingsPage, StepNode |
+| `--prb` | Info blue (was connector purple) | `rgba(29,78,216,0.30)` | `rgba(125,162,245,0.35)` | BrandingSettingsPage, StepNode |
+| `--b` | Borders | `#E3DED6` | `#37352F` | WorkflowDesignerPage, RunTimelinePanel, index.css, FlowCanvas |
+| `--bm` | Borders | `#C9C2B6` | `#4A473F` | StepNode |
+| `--bs` | Borders | `#B3AB9C` | `#5C584E` | WorkflowDesignerPage, statusBadge.ts |
+| `--scrollbar` | Borders | `#C9C2B6` | `#4A473F` | index.css |
+| `--anchor` | Anchor rail (dark warm chrome on every light theme) | `#201F1D` | `#0F0E0D` | index.css |
+| `--anchor-raised` | Anchor rail (dark warm chrome on every light theme) | `#35332F` | `#262522` | index.css |
+| `--ink-on-anchor` | Anchor rail (dark warm chrome on every light theme) | `#F5F3EF` | `#F5F3EF` | index.css |
+| `--ink-on-anchor-dim` | Anchor rail (dark warm chrome on every light theme) | `#A8A49D` | `#A8A49D` | index.css |
+| `--shadow-card` | Anchor rail (dark warm chrome on every light theme) | `0 1px 3px rgba(40,35,25,0.08), 0 4px 14px rgba(40,35,25,0.05)` | `0 1px 3px rgba(0,0,0,0.4), 0 4px 14px rgba(0,0,0,0.3)` | index.css, ChatInput |
+
 ### How blocks combine
 
 Tokens you leave out keep the stock value. Your `light` block is applied over the stock light block. Every other block is the stock block, plus your accent colours (`--ac`, `--aci`, `--acs`, `--acb`, `--pr`, `--prs`, `--prb`), plus your own block for that id if you wrote one. The dark blocks (`dark`, `midnight`, `trust-authority`, `terminal`) take the accent from your `dark` block if it sets one. Otherwise AANCER brightens your light accent for dark backgrounds.
@@ -130,6 +189,26 @@ Every resolved block is checked:
 - Text pairs warn below 4.5:1: `--t0` on `--bg`, `--t0` on `--s2`, `--t1` on `--s1`, `--t2` on `--s1`, `--aci` on `--ac`, `--tei` on `--te`, `--ink-on-anchor` on `--anchor`, `--ink-on-anchor-dim` on `--anchor`.
 - Interface colours warn below 3:1: `--ac`, `--pr`, `--re`, `--am`, `--te` on `--s1`.
 - Import is refused below 1.5:1 for `--t0` on `--bg`, `--t0` on `--s2`, `--aci` on `--ac` and `--ink-on-anchor` on `--anchor`.
+
+#### Every measured pair, with the stock values
+
+The colour pairs `aancer-pack lint` and the installation check in every theme block of a theme pack, with the WCAG 2.x thresholds. Below 1.5:1 on an illegible pair the pack is refused (`THEME_ILLEGIBLE`); below the AA threshold it is a warning (`CONTRAST_AA`). Colours with transparency are measured over white.
+
+| Foreground | Background | Kind | Warning below (AA) | Refused below | light | dark | midnight | high-contrast | trust-authority | legal | terminal |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| `--t0` | `--bg` | text | 4.5:1 | 1.5:1 | 13.43:1 | 14.65:1 | 14.82:1 | 21:1 | 16.3:1 | 17.06:1 | 17.03:1 |
+| `--t0` | `--s2` | text | 4.5:1 | 1.5:1 | 14.5:1 | 13.3:1 | 13.92:1 | 21:1 | 13.35:1 | 17.85:1 | 15.35:1 |
+| `--t1` | `--s1` | text | 4.5:1 | — | 5.27:1 | 7.15:1 | 7.39:1 | 16.48:1 | 6.96:1 | 7.24:1 | 8.19:1 |
+| `--t2` | `--s1` | text | 4.5:1 | — | 4.55:1 | 4.97:1 | 4.82:1 | 10.86:1 | 3.75:1 | 4.55:1 | 3.29:1 |
+| `--aci` | `--ac` | text | 4.5:1 | 1.5:1 | 5.36:1 | 9.2:1 | 7.44:1 | 12.3:1 | 8.31:1 | 10.36:1 | 7.55:1 |
+| `--tei` | `--te` | text | 4.5:1 | — | 6.55:1 | 7.52:1 | 10.72:1 | 9.35:1 | 7.83:1 | 6.15:1 | 7.55:1 |
+| `--ink-on-anchor` | `--anchor` | text | 4.5:1 | 1.5:1 | 14.86:1 | 17.4:1 | 16.84:1 | 21:1 | 17.57:1 | 9.45:1 | 17.03:1 |
+| `--ink-on-anchor-dim` | `--anchor` | text | 4.5:1 | — | 6.64:1 | 7.77:1 | 7.71:1 | 14.88:1 | 7.51:1 | 5.88:1 | 6.83:1 |
+| `--ac` | `--s1` | UI component / graphic | 3:1 | — | 4.96:1 | 9.53:1 | 7.74:1 | 12.3:1 | 8.31:1 | 9.9:1 | 9.22:1 |
+| `--pr` | `--s1` | UI component / graphic | 3:1 | — | 6.2:1 | 7.06:1 | 9.43:1 | 11.59:1 | 7.02:1 | 6.41:1 | 8.31:1 |
+| `--re` | `--s1` | UI component / graphic | 3:1 | — | 6.09:1 | 7.04:1 | 7.03:1 | 9.58:1 | 6.45:1 | 6.28:1 | 6.26:1 |
+| `--am` | `--s1` | UI component / graphic | 3:1 | — | 6.14:1 | 8.13:1 | 8.9:1 | 8.42:1 | 4.22:1 | 4.8:1 | 9.78:1 |
+| `--te` | `--s1` | UI component / graphic | 3:1 | — | 6.06:1 | 7.79:1 | 11.15:1 | 9.35:1 | 7.83:1 | 5.88:1 | 9.22:1 |
 
 ### Simple branding (version 1)
 
@@ -155,6 +234,8 @@ A `locale` item renames UI strings: `{ "locale": "de", "keys": { "<UI key>": "<t
 | `keys` | 1 to 2000 entries. Each key must be an existing UI string key. Each value at most 500 characters |
 
 Values cannot contain `<` or `>` or the names of third-party products. Keys starting with `_meta` are not overridable. Placeholders such as `{{count}}` must match the original string. A locale overlay applies to the whole installation: use install scope, one overlay per locale.
+
+Every English UI key with its stock text: [locale-keys-en.json](https://aancer.ai/dev/manual/theme/locale-keys-en.json) (the full catalog for overlays) and [locale-keys-en.md](https://aancer.ai/dev/manual/theme/locale-keys-en.md) (the same keys as a readable list).
 
 ## Full examples
 
