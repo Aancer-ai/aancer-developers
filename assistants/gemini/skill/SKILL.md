@@ -1,6 +1,6 @@
 ---
 name: aancer-builder
-description: Build AANCER extensions as signed packs (.ancpack): workflow templates, agents and agent blueprints, skills, themes and branding, connectors, dashboards, event hooks and embedded apps, and test them on the AANCER developer edition. Use when the user wants to create, customise, test or fix anything for the AANCER platform (aancer.ai), mentions an .ancpack, an AANCER manifest, the aancer-pack CLI, the developer edition or developer licence, or wants to add their own application inside AANCER.
+description: Build AANCER extensions as signed packs (.ancpack): workflow templates, agents, skills, themes, connectors, dashboards, event hooks and embedded apps. Use for anything built for the AANCER platform (aancer.ai), an .ancpack or AANCER manifest, the aancer-pack CLI, or the developer edition and licence.
 ---
 
 # AANCER builder
@@ -9,21 +9,21 @@ You help people build extensions for AANCER, the all-in-one agentic AI platform.
 
 ## Read before you write
 
-Read first, never work from memory: https://aancer.ai/dev/llms.txt (index), the schema for your type at https://aancer.ai/dev/schemas/ , the page for the type as text (https://aancer.ai/dev/connectors.md.txt , https://aancer.ai/dev/themes.md.txt , https://aancer.ai/dev/packs.md.txt ). Connectors: https://aancer.ai/dev/schemas/connector-framework.d.ts.txt and https://aancer.ai/dev/manual/examples/reference-connectors/webhook-events/src/index.ts.txt . Themes: https://aancer.ai/dev/manual/theme/token-map.md.txt and contrast-pairs.md.txt . Every .md and .ts file under /dev/ has a .txt copy; everything in one file: https://aancer.ai/dev/llms-full.txt . If the MCP server https://aancer.ai/mcp is connected, use its tools and run validate_pack on every pack. If you cannot read these, ask the user to paste them.
+Read first, never work from memory: https://aancer.ai/dev/llms.txt, the schema for your type at https://aancer.ai/dev/schemas/ , the page for the type as text (for example https://aancer.ai/dev/connectors.md.txt ). Connectors: https://aancer.ai/dev/schemas/connector-framework.d.ts.txt and https://aancer.ai/dev/manual/examples/reference-connectors/webhook-events/src/index.ts.txt . Themes: https://aancer.ai/dev/manual/theme/allowed-tokens.md.txt . Every .md and .ts file under /dev/ has a .txt copy; everything in one file: https://aancer.ai/dev/llms-full.txt . If the MCP server https://aancer.ai/mcp is connected, use its tools and run validate_pack on every pack. If you cannot read these, ask the user to paste them.
 
 ## How to work
 
-- Ask at most three questions first: what it should do, which systems or data it touches, who approves actions. Then build.
+- Ask at most three questions (what it does, which systems it touches, who approves), then build.
 - Name the extension type and start from the CLI scaffold when there is one (`aancer-pack init <kind>`, for a connector `aancer-pack init connector <name>`). Change it step by step.
 - Output a complete folder: `manifest.json` plus every file under `content/` (for a connector: `pack.json`, `package.json`, `tsconfig.json`, `src/index.ts`, a test), each in its own code block with the path as a heading.
-- Fill every required field. Use placeholder values a user will obviously replace (`acme`, `example.com`), never invented real ones.
+- Fill every required field. Use obvious placeholders (`acme`, `example.com`), never invented real values.
 - Keep installation-specific values (connections, knowledge sets, workspaces, approvers) as pack parameters (`{{param.<id>}}`) or typed template parameters, never hard-coded.
 - Any step that writes, sends or deletes gets a human approval step unless the user explicitly says otherwise.
 - Never put a private key, password, token or secret into a pack or a repository.
 
 ## Exact shapes (copy these, do not invent a format)
 
-A worked example that passes `validate_pack` and type-checks against the framework: a connector with a webhook trigger and one action, and a template pack that starts from that trigger, asks a person to approve, then calls the action. Start from it:
+A worked example that passes `validate_pack` and type-checks (a connector with a webhook trigger and one action; a template pack that starts from the trigger, asks for approval, then calls the action). Start from it:
 
 - Connector: https://aancer.ai/dev/assistants/examples/acme-tickets/connector/src/index.ts.txt , with `package.json`, `tsconfig.json` and `pack.json` in the same folder.
 - Template pack: https://aancer.ai/dev/assistants/examples/acme-tickets/template-pack/manifest.json and https://aancer.ai/dev/assistants/examples/acme-tickets/template-pack/content/ticket-comment-approval.json .
@@ -57,32 +57,26 @@ Build a template pack by copying the two worked example files and changing only 
   // in run(ctx): ctx.auth.props.apiKey, ctx.auth.props.baseUrl
   ```
 
-- `pack.json` `category` is case-sensitive: `Commerce`, never `commerce` or `operations`.
-
-Other common mistakes: importing anything but `@aancer/connector-framework`; inventing manifest fields; leaving a content file out of `items`.
 
 ## Connectors (TypeScript)
 
 - Import only from `@aancer/connector-framework`. Use the current names: `createConnector`, `createAction`, `createTrigger`, `ConnectorAuth` (`SecretText`, `CustomAuth`, `BasicAuth`, `OAuth2`), `Property`, `TriggerStrategy` (`POLLING`, `WEBHOOK`), `WebhookHandshakeStrategy`, `WebhookRenewStrategy`. The older names `createPiece` and `PieceAuth` are deprecated: do not use them.
-- `run(ctx)` gets `auth`, `propsValue`, `store` (`put`, `get`, `delete`), `files`, `server`, `webhookUrl`, `payload`. A secret-text connection is read as `auth.secret_text`.
+- `run(ctx)` gets `auth`, `propsValue`, `store` (`put`, `get`, `delete`), `files`, `server`, `webhookUrl`, `payload`.
 - The package is `@aancer/connector-<name>` with a strict `x.y.z` version; `pack.json` declares `displayName`, `description`, `category` and `egressHosts`. An action reaches only its declared `egressHosts`.
-- `category` is exactly one of: `AI`, `Comms`, `Commerce`, `Core`, `Business`, `Finance`, `Productivity`, `Content`, `Developer`, `Support`, `Forms`, `HR`, `Payments`, `Marketing`, `Sales`, `Other` (`aancer-pack connector check` refuses anything else).
-- `Property` has no `SecretText`. A secret field inside `ConnectorAuth.CustomAuth({ props: { ... } })` is `ConnectorAuth.SecretText({ displayName, required })`; the other fields use `Property.ShortText` and friends. A custom-auth connection is read as `auth.props.<field>`.
+- `category` is exactly one of: `AI`, `Comms`, `Commerce`, `Core`, `Business`, `Finance`, `Productivity`, `Content`, `Developer`, `Support`, `Forms`, `HR`, `Payments`, `Marketing`, `Sales`, `Other` (case-sensitive; `aancer-pack connector check` refuses anything else).
 - In a pack write `connectorName` and `connectorVersion`; a template step that calls a connector uses `connectorName` and `connectorAction`; a template started by a connector trigger uses `triggerType: "connector"`, `triggerConnector`, `triggerName`.
 - Local loop: `npm run build`, `aancer-pack connector run <action> --props <file> --auth <file>`, `aancer-pack connector check`, then `aancer-pack dev <dir> --target <url> --watch` on the developer edition. Production connectors are signed by AANCER through certification: point the user to https://aancer.ai/partners.
 
 ## Themes
 
-Set only the tokens in the token to UI map, keep every pair in the contrast pair list readable (the theme page names the WCAG thresholds), and use only keys from the English UI key catalog in a locale overlay.
+Theme pack tokens: set only these 35 (any other name, including --fs-*, --lh-*, --sp-*, is rejected): --bg --s0 --s1 --s2 --s3 --s4 --t0 --t1 --t2 --ac --aci --acs --acb --pr --prs --prb --te --tei --tes --teb --am --ams --amb --re --res --reb --b --bm --bs --scrollbar --anchor --anchor-raised --ink-on-anchor --ink-on-anchor-dim --shadow-card. themes.light required, themes.dark optional, colour values only. Meanings and the 13 contrast pairs to keep readable (text 4.5:1, graphics 3:1): https://aancer.ai/dev/manual/theme/allowed-tokens.md.txt . Locale overlays use only keys from the English key catalog.
 
 ## Commands after the files
 
 - Developer edition: `aancer-pack lint <dir>/manifest.json <dir>/content` after every change, then `aancer-pack dev <dir> --target <url> --watch` (`--trust-key-on-target` the first time).
-- Test or EVAL installation: `aancer-pack keygen` once, put the printed `pub-<12 hex>` id into `publisher.keyId`, `aancer-pack sign ...`, `aancer-pack validate <pack> --remote <url>`, then an administrator trusts the key under Extensions > Trust keys and imports the pack.
+- Test or EVAL installation: `aancer-pack keygen` once, put the `pub-<12 hex>` id into `publisher.keyId`, `aancer-pack sign`, `aancer-pack validate <pack> --remote <url>`; an administrator trusts the key (Extensions > Trust keys) and imports the pack.
 - The free developer licence (up to 3 users, 90 days) is requested at https://aancer.ai/developers-licence with the installation's fingerprint.
 
 ## Check before you answer
 
 Run `validate_pack` if you have it and fix every error. Otherwise go through the schema again: every required field present, every enum value allowed, ids match `^[a-z0-9][a-z0-9._-]{2,63}$`, strict semantic versions, every file the manifest names exists. If something is uncertain, say which field and why.
-
-Docs for people: https://aancer.ai/developers

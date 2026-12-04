@@ -121,7 +121,7 @@ Fonts are set through `typography`, not tokens. Motion tokens cannot be changed.
 
 ### Token to UI map
 
-Each token a theme pack may set (`content/theme.json`, schema version 2), what it is for, its stock light and dark value, and the components that use it (most references first).
+Every token the AANCER UI uses (52), what it is for, its stock light and dark value, and the components that use it (most references first). **A theme pack (`content/theme.json`, schema version 2) may set only 35 of them**: the colour, surface and text tokens in the [list of tokens a theme pack may set](https://aancer.ai/dev/manual/theme/allowed-tokens.md.txt). The type scale, line height and spacing tokens (`--fs-*`, `--lh-*`, `--sp-*`) are theme invariant; the validator rejects them in a theme pack.
 
 | Token | What it is for | Light | Dark | Used in |
 |---|---|---|---|---|

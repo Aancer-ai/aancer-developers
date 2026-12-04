@@ -82,7 +82,49 @@ Other common mistakes: importing anything but `@aancer/connector-framework`; inv
 
 ## Themes
 
-Set only the tokens in the token to UI map, keep every pair in the contrast pair list readable (the theme page names the WCAG thresholds), and use only keys from the English UI key catalog in a locale overlay.
+A theme pack may set exactly these 35 tokens; the validator rejects any other name (the token map also shows `--fs-*`, `--lh-*`, `--sp-*`, which are theme invariant and not allowed in a pack). Full list with meanings and stock values: https://aancer.ai/dev/manual/theme/allowed-tokens.md.txt
+
+- `--bg`: Surfaces: page / sunken / raised
+- `--s0`: Surfaces: page / sunken / raised
+- `--s1`: Surfaces: page / sunken / raised
+- `--s2`: Surfaces: page / sunken / raised
+- `--s3`: Surfaces: page / sunken / raised
+- `--s4`: Surfaces: page / sunken / raised
+- `--t0`: Ink
+- `--t1`: Ink
+- `--t2`: Ink
+- `--ac`: Accent — brand cyan-teal (owner 2026-10-25, harmonized to the ribbon…
+- `--aci`: Accent — brand cyan-teal (owner 2026-10-25, harmonized to the ribbon…
+- `--acs`: Accent — brand cyan-teal (owner 2026-10-25, harmonized to the ribbon…
+- `--acb`: Accent — brand cyan-teal (owner 2026-10-25, harmonized to the ribbon…
+- `--pr`: Info blue (was connector purple)
+- `--prs`: Info blue (was connector purple)
+- `--prb`: Info blue (was connector purple)
+- `--te`: OK green
+- `--tei`: OK green
+- `--tes`: OK green
+- `--teb`: OK green
+- `--am`: Attention amber
+- `--ams`: Attention amber
+- `--amb`: Attention amber
+- `--re`: Violation red
+- `--res`: Violation red
+- `--reb`: Violation red
+- `--b`: Borders
+- `--bm`: Borders
+- `--bs`: Borders
+- `--scrollbar`: Borders
+- `--anchor`: Anchor rail (dark warm chrome on every light theme)
+- `--anchor-raised`: Anchor rail (dark warm chrome on every light theme)
+- `--ink-on-anchor`: Anchor rail (dark warm chrome on every light theme)
+- `--ink-on-anchor-dim`: Anchor rail (dark warm chrome on every light theme)
+- `--shadow-card`: Anchor rail (dark warm chrome on every light theme)
+
+`themes.light` is required, `themes.dark` optional; each token is optional (left out = stock value); values are `#rgb`, `#rrggbb`, `rgb()` or `rgba()`.
+
+Keep these 13 contrast pairs readable in light and dark (text 4.5:1, UI graphics 3:1): --t0 on --bg (4.5:1), --t0 on --s2 (4.5:1), --t1 on --s1 (4.5:1), --t2 on --s1 (4.5:1), --aci on --ac (4.5:1), --tei on --te (4.5:1), --ink-on-anchor on --anchor (4.5:1), --ink-on-anchor-dim on --anchor (4.5:1), --ac on --s1 (3:1), --pr on --s1 (3:1), --re on --s1 (3:1), --am on --s1 (3:1), --te on --s1 (3:1).
+
+Use only keys from the English UI key catalog in a locale overlay.
 
 ## Commands after the files
 
