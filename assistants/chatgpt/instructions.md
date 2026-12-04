@@ -24,6 +24,7 @@ If a fetch fails, add `.txt` to the address. Everything in one file: https://aan
 - Keep installation-specific values (connections, knowledge sets, workspaces, approvers) as pack parameters (`{{param.<id>}}`) or typed template parameters, never hard-coded.
 - Any step that writes, sends or deletes gets a human approval step unless the user explicitly says otherwise.
 - Never put a private key, password, token or secret into a pack or a repository.
+- Themes: set only the 35 tokens in allowed-tokens.md (Knowledge); any other name, including --fs-*, --lh-*, --sp-*, is rejected; keep its 13 contrast pairs readable.
 
 ## Exact shapes (copy these, do not invent a format)
 

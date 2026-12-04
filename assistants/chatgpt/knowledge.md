@@ -17,6 +17,7 @@ Download these files and upload them as Knowledge (ChatGPT custom GPT or project
 | Dashboard schema | https://aancer.ai/dev/schemas/dashboard.schema.json |
 | Hook schema | https://aancer.ai/dev/schemas/hook.schema.json |
 | App schema | https://aancer.ai/dev/schemas/app.schema.json |
+| Theme tokens a pack may set (the only 35 allowed) and the 13 contrast pairs | https://aancer.ai/dev/manual/theme/allowed-tokens.md.txt |
 | Theme token to UI map | https://aancer.ai/dev/manual/theme/token-map.md.txt |
 | Theme contrast pairs | https://aancer.ai/dev/manual/theme/contrast-pairs.md.txt |
 | English UI key catalog | https://aancer.ai/dev/manual/theme/locale-keys-en.json |
