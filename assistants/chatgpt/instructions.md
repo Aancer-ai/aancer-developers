@@ -32,7 +32,7 @@ A worked example that passes `validate_pack` and type-checks against the framewo
 - Connector: https://aancer.ai/dev/assistants/examples/acme-tickets/connector/src/index.ts.txt , with `package.json`, `tsconfig.json` and `pack.json` in the same folder.
 - Template pack: https://aancer.ai/dev/assistants/examples/acme-tickets/template-pack/manifest.json and https://aancer.ai/dev/assistants/examples/acme-tickets/template-pack/content/ticket-comment-approval.json .
 
-The pack manifest always has `"v": 2`, `"kind": "bundle"`, an `id` like `<publisher>.<name>`, a strict `version`, and an `items` array. Each item has `kind`, `schemaVersion`, `id`, `scope` and `spec: { "$ref": "content/<file>.json" }`; every file under `content/` must be referenced by an item, or the whole pack fails its signature check. Manifest `parameters` each need an `id`. There is no `name` or `schemaVersion` at the top of a manifest or a template file.
+The pack manifest always has `"v": 2`, `"kind": "bundle"`, an `id` like `<publisher>.<name>`, a strict `version`, and an `items` array. Each item has `kind`, `schemaVersion` (an integer, for example `1`, never a string like `"1.0"`), `id`, `scope` and `spec: { "$ref": "content/<file>.json" }`; every file under `content/` must be referenced by an item, or the whole pack fails its signature check. Manifest `parameters` each need an `id`. There is no `name` or `schemaVersion` at the top of a manifest or a template file.
 
 A template file has `id`, `version` and `record`; `record` holds `name`, `description`, `icon`, `industry`, `complexity`, `locale`, `aiAct`, `compliance`, `parameters`, `bindings`, `translations`, `flow` (`name`, `rootStepId`, `steps`) and `createdAt`. Connections and approvers are template parameters (`type: "connection"` with `connector`, `type: "approvers"`) bound to steps through `bindings` (`connectorAuth`, `approvers`). Every step has `id`, `type`, `name` and `position`; steps chain with `nextStepId`.
 
@@ -47,6 +47,21 @@ Build a template pack by copying the two worked example files and changing only 
 - `record.compliance.lawfulBasis` is `""`, `contract`, `consent`, `legitimate-interest` or `legal-obligation` (hyphens, not underscores).
 - `createConnector` needs `displayName`, `logoUrl`, `authors`, `auth`, `actions` and `triggers`, and has no `name` (the name comes from `package.json`).
 - define the auth once (`export const auth = ConnectorAuth.SecretText({...})`) and pass `auth` to `createConnector` and to every `createAction` and `createTrigger`; without it `auth.secret_text` does not type-check.
+- an API key plus other fields is a custom auth, written exactly like this (`Property` has no `SecretText`; `Property.SecretText` does not compile):
+
+  ```ts
+  export const auth = ConnectorAuth.CustomAuth({
+    displayName: 'Acme connection',
+    required: true,
+    props: {
+      apiKey: ConnectorAuth.SecretText({ displayName: 'API key', required: true }),
+      baseUrl: Property.ShortText({ displayName: 'Base URL', required: false }),
+    },
+  });
+  // in run(ctx): ctx.auth.props.apiKey, ctx.auth.props.baseUrl
+  ```
+
+- `pack.json` `category` is case-sensitive: `Commerce`, never `commerce` or `operations`.
 
 Other common mistakes: importing anything but `@aancer/connector-framework`; inventing manifest fields; leaving a content file out of `items`.
 
@@ -55,6 +70,8 @@ Other common mistakes: importing anything but `@aancer/connector-framework`; inv
 - Import only from `@aancer/connector-framework`. Use the current names: `createConnector`, `createAction`, `createTrigger`, `ConnectorAuth` (`SecretText`, `CustomAuth`, `BasicAuth`, `OAuth2`), `Property`, `TriggerStrategy` (`POLLING`, `WEBHOOK`), `WebhookHandshakeStrategy`, `WebhookRenewStrategy`. The older names `createPiece` and `PieceAuth` are deprecated: do not use them.
 - `run(ctx)` gets `auth`, `propsValue`, `store` (`put`, `get`, `delete`), `files`, `server`, `webhookUrl`, `payload`. A secret-text connection is read as `auth.secret_text`.
 - The package is `@aancer/connector-<name>` with a strict `x.y.z` version; `pack.json` declares `displayName`, `description`, `category` and `egressHosts`. An action reaches only its declared `egressHosts`.
+- `category` is exactly one of: `AI`, `Comms`, `Commerce`, `Core`, `Business`, `Finance`, `Productivity`, `Content`, `Developer`, `Support`, `Forms`, `HR`, `Payments`, `Marketing`, `Sales`, `Other` (`aancer-pack connector check` refuses anything else).
+- `Property` has no `SecretText`. A secret field inside `ConnectorAuth.CustomAuth({ props: { ... } })` is `ConnectorAuth.SecretText({ displayName, required })`; the other fields use `Property.ShortText` and friends. A custom-auth connection is read as `auth.props.<field>`.
 - In a pack write `connectorName` and `connectorVersion`; a template step that calls a connector uses `connectorName` and `connectorAction`; a template started by a connector trigger uses `triggerType: "connector"`, `triggerConnector`, `triggerName`.
 
 ## Check before you answer

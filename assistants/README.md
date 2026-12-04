@@ -9,7 +9,7 @@ All files are also online at `https://aancer.ai/dev/assistants/<path>`, and ever
 | Claude (claude.ai, desktop) | Skill: zip `claude-skill/aancer-builder/` and upload it under Settings, Capabilities, Skills | Settings, Connectors, add a custom connector with the URL `https://aancer.ai/mcp` |
 | Claude Code | `claude-code/CLAUDE.md` into your project as `CLAUDE.md`, or the skill folder into `~/.claude/skills/aancer-builder/` | `claude-code/.mcp.json` into the project root, or `claude mcp add --transport http aancer-builder https://aancer.ai/mcp` |
 | ChatGPT | `chatgpt/instructions.md` into a custom GPT's Instructions; the files in `chatgpt/knowledge.md` as Knowledge | Settings, Apps and connectors, Advanced, Developer mode, create a connector with the URL `https://aancer.ai/mcp` and no authentication |
-| Gemini (app) | Skill: upload the files of `claude-skill/aancer-builder/` (same format) plus the knowledge files, or a Gem with `rules.md` as instructions | (the app has no MCP; the skill files carry the docs) |
+| Gemini (app) | Skill: upload `gemini/skill/SKILL.md` (a shorter version: Gemini fails every chat when a skill's instructions pass about 10,000 characters) plus the knowledge files, or a Gem with `rules.md` as instructions | (the app has no MCP; the skill files carry the docs) |
 | Gemini CLI | `gemini/GEMINI.md` into your project as `GEMINI.md` | merge `gemini/settings.json` into `~/.gemini/settings.json` |
 | Cursor | `cursor/.cursor/rules/aancer.mdc` into your project | `cursor/.cursor/mcp.json` into your project (or `~/.cursor/mcp.json`) |
 | Windsurf | `windsurf/.windsurf/rules/aancer.md` into your project | merge `windsurf/mcp_config.json` into `~/.codeium/windsurf/mcp_config.json` |
