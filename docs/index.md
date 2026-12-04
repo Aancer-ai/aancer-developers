@@ -50,6 +50,8 @@ Read [Packs](/developers/packs) for the full format.
 
 **Ready to use:** open the [AANCER Builder Gem in Gemini](https://gemini.google.com/gem/1-QrMUAZtHW0-ooIxLo6OXNqbvnTuxO0C?usp=sharing). It already knows the developer docs and every schema. Tell it what you want to build.
 
+**Set up any assistant in two minutes:** the [assistant kits](https://aancer.ai/dev/assistants/README.md.txt) hold a ready rules file and the MCP connection for Claude, Claude Code, ChatGPT, Gemini, Gemini CLI, Cursor, Windsurf, VS Code with GitHub Copilot, Codex CLI, Zed and Continue. The rules alone, for any other assistant: [rules.md](https://aancer.ai/dev/assistants/rules.md.txt).
+
 In Claude, ChatGPT, Cursor or VS Code, connect the [AANCER Builder MCP server](#connect-the-aancer-builder-mcp-server). Or copy this prompt into ChatGPT, Claude or Gemini. Replace the last paragraph with what you want to build.
 
 ```text

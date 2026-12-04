@@ -1,0 +1,7 @@
+name: AANCER builder
+version: 1.0.0
+schema: v1
+mcpServers:
+  - name: aancer-builder
+    type: streamable-http
+    url: https://aancer.ai/mcp

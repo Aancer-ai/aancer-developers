@@ -1,29 +1,26 @@
-# AANCER builder assistants
+# Teach your AI assistant to build for AANCER
 
-One instruction set, three assistants. Each one reads https://aancer.ai/dev/llms.txt and the schemas at https://aancer.ai/dev/schemas/ before it writes a pack.
+Every kit below gives the assistant the same AANCER builder rules (`rules.md`) and connects it to the AANCER Builder MCP server, `https://aancer.ai/mcp` (Streamable HTTP, no authentication, read-only). The server serves the developer docs, the JSON schemas, the examples, the connector framework declarations and the theme reference, and it checks a pack with `validate_pack`.
 
-## Builder MCP server (all assistants)
+All files are also online at `https://aancer.ai/dev/assistants/<path>`, and every file has a plain text copy at the same address with `.txt` appended.
 
-Connect `https://aancer.ai/mcp` (Streamable HTTP, no authentication) in any MCP client: Claude connectors, Claude Code (`claude mcp add --transport http aancer-builder https://aancer.ai/mcp`), ChatGPT developer mode connectors, Gemini CLI, Cursor, VS Code. It serves the docs, schemas and examples and validates packs with `validate_pack`.
+| Assistant | Rules file (where it goes) | MCP connection (where it goes) |
+|---|---|---|
+| Claude (claude.ai, desktop) | Skill: zip `claude-skill/aancer-builder/` and upload it under Settings, Capabilities, Skills | Settings, Connectors, add a custom connector with the URL `https://aancer.ai/mcp` |
+| Claude Code | `claude-code/CLAUDE.md` into your project as `CLAUDE.md`, or the skill folder into `~/.claude/skills/aancer-builder/` | `claude-code/.mcp.json` into the project root, or `claude mcp add --transport http aancer-builder https://aancer.ai/mcp` |
+| ChatGPT | `chatgpt/instructions.md` into a custom GPT's Instructions; the files in `chatgpt/knowledge.md` as Knowledge | Settings, Apps and connectors, Advanced, Developer mode, create a connector with the URL `https://aancer.ai/mcp` and no authentication |
+| Gemini (app) | Skill: upload the files of `claude-skill/aancer-builder/` (same format) plus the knowledge files, or a Gem with `rules.md` as instructions | (the app has no MCP; the skill files carry the docs) |
+| Gemini CLI | `gemini/GEMINI.md` into your project as `GEMINI.md` | merge `gemini/settings.json` into `~/.gemini/settings.json` |
+| Cursor | `cursor/.cursor/rules/aancer.mdc` into your project | `cursor/.cursor/mcp.json` into your project (or `~/.cursor/mcp.json`) |
+| Windsurf | `windsurf/.windsurf/rules/aancer.md` into your project | merge `windsurf/mcp_config.json` into `~/.codeium/windsurf/mcp_config.json` |
+| VS Code with GitHub Copilot | `vscode/.github/copilot-instructions.md` into your project | `vscode/.vscode/mcp.json` into your project |
+| Codex CLI | `codex/AGENTS.md` into your project as `AGENTS.md` | merge `codex/config.toml` into `~/.codex/config.toml` |
+| Zed | `zed/.rules` into your project | merge `zed/settings.json` into Zed's settings |
+| Continue | `continue/.continue/rules/aancer.md` into your project | `continue/.continue/mcpServers/aancer.yaml` into your project |
+| Any other assistant | paste `rules.md` as instructions | add an HTTP MCP server named `aancer-builder` with the URL `https://aancer.ai/mcp` |
 
-## Claude (Skill)
-
-Folder: `claude-skill/aancer-builder/` (SKILL.md). Zip the folder and upload it in Claude: Settings, Capabilities, Skills. For Claude Code, copy it to `~/.claude/skills/aancer-builder/`.
-
-## ChatGPT
-
-Connect the builder MCP server `https://aancer.ai/mcp` as a custom connector in developer mode, with no authentication. For a plain chat, paste the prompt from https://aancer.ai/developers#build-with-your-ai-assistant.
-
-## Gemini (Gem)
-
-Public Gem: https://gemini.google.com/gem/1-QrMUAZtHW0-ooIxLo6OXNqbvnTuxO0C?usp=sharing
-
-It was created at gemini.google.com, Gems, New Gem, with these settings:
-
-- **Name:** AANCER Builder
-- **Instructions:** the same SKILL.md body.
-- **Knowledge:** add the same `llms.txt` and schema files.
+Then ask, for example: "Build an AANCER connector with a webhook trigger and one action, using a secret-text API key, then a workflow template that uses it. Validate the pack."
 
 ## Keep them current
 
-The docs are generated from `content/developers/` by `scripts/gen_developers.py`. When a release changes a pack format, update the Markdown and schemas there, publish the site, then re-upload the knowledge files to the Gem.
+The rules and the docs come from `content/developers/` and are published with the site. When a format changes, the MCP server and the `.txt` files change with it; a skill or GPT with uploaded files needs the files uploaded again.

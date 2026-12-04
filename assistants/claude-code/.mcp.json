@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "aancer-builder": { "type": "http", "url": "https://aancer.ai/mcp" }
+  }
+}
